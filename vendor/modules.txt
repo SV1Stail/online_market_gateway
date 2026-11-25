@@ -1,6 +1,6 @@
-# github.com/SV1Stail/online_market v0.0.0 => ../online_market/backend
+# github.com/SV1Stail/online_market/contracts v0.1.0
 ## explicit; go 1.27.2
-github.com/SV1Stail/online_market/gen/online_market/v1
+github.com/SV1Stail/online_market/contracts/gen/online_market/v1
 # github.com/grpc-ecosystem/grpc-gateway/v2 v2.32.0
 ## explicit; go 1.26.0
 github.com/grpc-ecosystem/grpc-gateway/v2/internal/httprule
@@ -149,4 +149,3 @@ google.golang.org/protobuf/types/known/fieldmaskpb
 google.golang.org/protobuf/types/known/structpb
 google.golang.org/protobuf/types/known/timestamppb
 google.golang.org/protobuf/types/known/wrapperspb
-# github.com/SV1Stail/online_market => ../online_market/backend

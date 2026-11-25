@@ -3,7 +3,7 @@ module github.com/SV1Stail/online_market_gateway
 go 1.27.2
 
 require (
-	github.com/SV1Stail/online_market v0.0.0
+	github.com/SV1Stail/online_market/contracts v0.1.0
 	github.com/grpc-ecosystem/grpc-gateway/v2 v2.32.0
 	github.com/stretchr/testify v1.12.1
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261019180522-ce908d29299b
@@ -18,8 +18,3 @@ require (
 	golang.org/x/text v0.44.0 // indirect
 	google.golang.org/genproto/googleapis/api v0.0.0-20261019180522-ce908d29299b // indirect
 )
-
-// Local development and Docker builds consume contracts from the sibling
-// online_market repository. Published builds should replace this with a
-// tagged online_market module version that contains the generated stubs.
-replace github.com/SV1Stail/online_market => ../online_market/backend

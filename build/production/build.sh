@@ -5,7 +5,6 @@ set -eu
 usage() {
     echo "Usage: $0 <version>" >&2
     echo "Example: IMAGE_PREFIX=registry.example.com/team/online-market $0 1.0.0" >&2
-    echo "Optional: CONTRACTS_CONTEXT=/path/to/online_market/backend" >&2
 }
 
 version=${1:-}
@@ -18,15 +17,9 @@ esac
 
 script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 repository_root=$(CDPATH= cd -- "${script_dir}/../.." && pwd)
-contracts_context=${CONTRACTS_CONTEXT:-${repository_root}/../online_market/backend}
 
 if ! command -v docker >/dev/null 2>&1; then
     echo "docker is not installed or not available in PATH" >&2
-    exit 1
-fi
-
-if [ ! -d "${contracts_context}" ]; then
-    echo "contracts context is missing: ${contracts_context}" >&2
     exit 1
 fi
 
@@ -41,7 +34,6 @@ build_date=$(date -u '+%Y-%m-%dT%H:%M:%SZ')
 docker build \
     --platform "${target_platform}" \
     --file "${repository_root}/build/Dockerfile" \
-    --build-context "contracts=${contracts_context}" \
     --build-arg "VERSION=${version}" \
     --build-arg "REVISION=${revision}" \
     --build-arg "BUILD_DATE=${build_date}" \

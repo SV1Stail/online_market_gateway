@@ -1,21 +1,22 @@
 GO ?= go
 GATEWAY_IMAGE ?= online-market-gateway:local
-CONTRACTS_CONTEXT ?= ../online_market/backend
 PRODUCTION_VERSION ?=
+LOCAL_ENV ?= build/.env
+LOCAL_COMPOSE := docker compose --env-file $(LOCAL_ENV) -f build/docker-compose.yml
 
-.PHONY: format test build run docker-build docker-tools-check production-build
+.PHONY: format test build run docker-build docker-tools-check production-build local-up local-down local-logs local-ps
 
 format:
-	$(GO) fmt ./...
+	GOFLAGS=-mod=vendor $(GO) fmt ./...
 
 test:
-	$(GO) test ./...
+	$(GO) test -mod=vendor ./...
 
 build:
-	$(GO) build -o bin/gateway ./cmd/gateway
+	$(GO) build -mod=vendor -o bin/gateway ./cmd/gateway
 
 run:
-	$(GO) run ./cmd/gateway
+	$(GO) run -mod=vendor ./cmd/gateway
 
 docker-tools-check:
 	@command -v docker >/dev/null 2>&1 || { echo "docker is not installed or not available in PATH"; exit 1; }
@@ -23,9 +24,20 @@ docker-tools-check:
 docker-build: docker-tools-check
 	docker build \
 		--file build/Dockerfile \
-		--build-context contracts=$(CONTRACTS_CONTEXT) \
 		--tag $(GATEWAY_IMAGE) \
 		.
+
+local-up: docker-tools-check
+	$(LOCAL_COMPOSE) up --build --detach
+
+local-down: docker-tools-check
+	$(LOCAL_COMPOSE) down
+
+local-logs: docker-tools-check
+	$(LOCAL_COMPOSE) logs --follow gateway
+
+local-ps: docker-tools-check
+	$(LOCAL_COMPOSE) ps
 
 production-build: docker-tools-check
 	@test -n "$(PRODUCTION_VERSION)" || { echo "PRODUCTION_VERSION is required"; exit 1; }

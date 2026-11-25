@@ -6,7 +6,7 @@ import (
 	"github.com/grpc-ecosystem/grpc-gateway/v2/runtime"
 	"google.golang.org/grpc"
 
-	marketv1 "github.com/SV1Stail/online_market/gen/online_market/v1"
+	marketv1 "github.com/SV1Stail/online_market/contracts/gen/online_market/v1"
 )
 
 // RegisterHandlers attaches online_market HTTP routes generated from that

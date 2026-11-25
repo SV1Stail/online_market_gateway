@@ -21,23 +21,18 @@ Gateway только преобразует HTTP/JSON ↔ gRPC. Бизнес-л�
 
 ## Контракты
 
-Источник истины — репозиторий `online_market`:
-
-- `backend/api/proto/` — protobuf и HTTP mappings;
-- `backend/gen/online_market/v1/` — сгенерированные Go stubs и `*.pb.gw.go`.
-
-Этот репозиторий импортирует пакет
-`github.com/SV1Stail/online_market/gen/online_market/v1` и регистрирует handlers
-в `internal/backends/onlinemarket`.
-
-Локально в `go.mod` задан `replace` на `../online_market/backend`.
+Источник `.proto` и HTTP mappings — `online_market/backend/api/proto`.
+Сгенерированный Go-код публикуется отдельным модулем
+`github.com/SV1Stail/online_market/contracts`. Gateway импортирует версию
+`v0.1.0` из `go.mod`. Сгенерированный пакет находится в `vendor/` как
+зафиксированная зависимость; собственных `.proto` и `gen/` здесь нет.
+Выпуск новой версии описан в `online_market/contracts/README.md`; после него
+обновите версию зависимости gateway, `go.sum` и vendor-снимок командой
+`go mod vendor`. Текущая сборка использует vendor и не требует сети.
 
 ## Локальный запуск
 
-1. Поднимите API из репозитория `online_market`.
-2. Подготовьте зависимости gateway (`go mod tidy` / `go mod vendor` — по
-   согласованию с командой).
-3. Запустите:
+Поднимите API из репозитория `online_market`, затем запустите gateway:
 
 ```shell
 export GATEWAY_GRPC_TARGET=127.0.0.1:8080
@@ -48,15 +43,22 @@ make run
 Либо соберите образ:
 
 ```shell
-make docker-build CONTRACTS_CONTEXT=../online_market/backend
+make docker-build
 ```
 
-Сборка с `-mod=vendor` перед компиляцией подменяет vendored-контракты
-`online_market` содержимым `CONTRACTS_CONTEXT`, чтобы образ не собирался со
-устаревшим snapshot.
+Сборка использует vendored `contracts/v0.1.0` и не требует соседнего checkout
+`online_market` или сетевого доступа к нему.
 
-Compose в `online_market` поднимает gateway как отдельный сервис с образом
-из этого репозитория.
+Для отдельного локального Compose после запуска backend:
+
+```shell
+make local-up
+```
+
+Образ использует версионированный модуль контрактов. Gateway
+подключается к сети backend `online-market-local` и доступен на
+`http://127.0.0.1:8082`. Параметры находятся в игнорируемом `build/.env`;
+шаблон — `build/.env.example`. Для остановки используйте `make local-down`.
 
 ## Конфигурация
 

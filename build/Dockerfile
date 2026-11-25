@@ -8,23 +8,12 @@ FROM ${GO_IMAGE} AS builder
 ARG TARGETOS=linux
 ARG TARGETARCH
 
-# Layout matches the local replace path in go.mod:
-#   online_market_gateway -> ../online_market/backend
 WORKDIR /src/online_market_gateway
 
-COPY --from=contracts / /src/online_market/backend/
 COPY go.mod go.sum ./
 COPY vendor ./vendor
 COPY cmd ./cmd
 COPY internal ./internal
-
-# -mod=vendor ignores replace, so a committed vendor snapshot of online_market
-# would otherwise win over the contracts build-context. Refresh stubs from the
-# supplied backend before compiling.
-RUN rm -rf vendor/github.com/SV1Stail/online_market \
-    && mkdir -p vendor/github.com/SV1Stail/online_market \
-    && cp -a /src/online_market/backend/gen vendor/github.com/SV1Stail/online_market/gen \
-    && test -f vendor/github.com/SV1Stail/online_market/gen/online_market/v1/order.pb.go
 
 RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} \
     go build -mod=vendor -trimpath -ldflags="-s -w" \
