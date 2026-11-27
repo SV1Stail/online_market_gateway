@@ -31,7 +31,7 @@ local-up: docker-tools-check
 	$(LOCAL_COMPOSE) up --build --detach
 
 local-down: docker-tools-check
-	$(LOCAL_COMPOSE) down
+	$(LOCAL_COMPOSE) down -v
 
 local-logs: docker-tools-check
 	$(LOCAL_COMPOSE) logs --follow gateway
