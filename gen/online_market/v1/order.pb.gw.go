@@ -10,7 +10,6 @@ package marketv1
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"io"
 	"net/http"
@@ -29,7 +28,6 @@ import (
 var (
 	_ codes.Code
 	_ io.Reader
-	_ json.Token
 	_ status.Status
 	_ = errors.New
 	_ = runtime.String
@@ -42,14 +40,8 @@ func request_OrderService_CreateOrder_0(ctx context.Context, marshaler runtime.M
 		protoReq CreateOrderRequest
 		metadata runtime.ServerMetadata
 	)
-	dec := marshaler.NewDecoder(req.Body)
-	if err := dec.Decode(&protoReq); err != nil && !errors.Is(err, io.EOF) {
+	if err := marshaler.NewDecoder(req.Body).Decode(&protoReq); err != nil && !errors.Is(err, io.EOF) {
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "%v", err)
-	}
-	if td, ok := dec.(interface{ Token() (json.Token, error) }); ok {
-		if _, err := td.Token(); !errors.Is(err, io.EOF) {
-			return nil, metadata, status.Error(codes.InvalidArgument, "unexpected data after request body")
-		}
 	}
 	if req.Body != nil {
 		_, _ = io.Copy(io.Discard, req.Body)
@@ -63,14 +55,8 @@ func local_request_OrderService_CreateOrder_0(ctx context.Context, marshaler run
 		protoReq CreateOrderRequest
 		metadata runtime.ServerMetadata
 	)
-	dec := marshaler.NewDecoder(req.Body)
-	if err := dec.Decode(&protoReq); err != nil && !errors.Is(err, io.EOF) {
+	if err := marshaler.NewDecoder(req.Body).Decode(&protoReq); err != nil && !errors.Is(err, io.EOF) {
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "%v", err)
-	}
-	if td, ok := dec.(interface{ Token() (json.Token, error) }); ok {
-		if _, err := td.Token(); !errors.Is(err, io.EOF) {
-			return nil, metadata, status.Error(codes.InvalidArgument, "unexpected data after request body")
-		}
 	}
 	msg, err := server.CreateOrder(ctx, &protoReq)
 	return msg, metadata, err
@@ -81,14 +67,8 @@ func request_OrderService_GetOrder_0(ctx context.Context, marshaler runtime.Mars
 		protoReq GetOrderRequest
 		metadata runtime.ServerMetadata
 	)
-	dec := marshaler.NewDecoder(req.Body)
-	if err := dec.Decode(&protoReq); err != nil && !errors.Is(err, io.EOF) {
+	if err := marshaler.NewDecoder(req.Body).Decode(&protoReq); err != nil && !errors.Is(err, io.EOF) {
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "%v", err)
-	}
-	if td, ok := dec.(interface{ Token() (json.Token, error) }); ok {
-		if _, err := td.Token(); !errors.Is(err, io.EOF) {
-			return nil, metadata, status.Error(codes.InvalidArgument, "unexpected data after request body")
-		}
 	}
 	if req.Body != nil {
 		_, _ = io.Copy(io.Discard, req.Body)
@@ -102,14 +82,8 @@ func local_request_OrderService_GetOrder_0(ctx context.Context, marshaler runtim
 		protoReq GetOrderRequest
 		metadata runtime.ServerMetadata
 	)
-	dec := marshaler.NewDecoder(req.Body)
-	if err := dec.Decode(&protoReq); err != nil && !errors.Is(err, io.EOF) {
+	if err := marshaler.NewDecoder(req.Body).Decode(&protoReq); err != nil && !errors.Is(err, io.EOF) {
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "%v", err)
-	}
-	if td, ok := dec.(interface{ Token() (json.Token, error) }); ok {
-		if _, err := td.Token(); !errors.Is(err, io.EOF) {
-			return nil, metadata, status.Error(codes.InvalidArgument, "unexpected data after request body")
-		}
 	}
 	msg, err := server.GetOrder(ctx, &protoReq)
 	return msg, metadata, err

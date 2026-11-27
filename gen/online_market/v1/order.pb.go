@@ -1226,7 +1226,7 @@ const file_online_market_v1_order_proto_rawDesc = "" +
 	"\vCreateOrder\x12(.online_market.api.v1.CreateOrderRequest\x1a).online_market.api.v1.CreateOrderResponse\x12Y\n" +
 	"\bGetOrder\x12%.online_market.api.v1.GetOrderRequest\x1a&.online_market.api.v1.GetOrderResponse\x12w\n" +
 	"\x12ListDeliveryPlaces\x12/.online_market.api.v1.ListDeliveryPlacesRequest\x1a0.online_market.api.v1.ListDeliveryPlacesResponse\x12q\n" +
-	"\x10ListDeliveryDays\x12-.online_market.api.v1.ListDeliveryDaysRequest\x1a..online_market.api.v1.ListDeliveryDaysResponseBAZ?github.com/SV1Stail/online_market/gen/online_market/v1;marketv1b\x06proto3"
+	"\x10ListDeliveryDays\x12-.online_market.api.v1.ListDeliveryDaysRequest\x1a..online_market.api.v1.ListDeliveryDaysResponseBIZGgithub.com/SV1Stail/online_market_gateway/gen/online_market/v1;marketv1b\x06proto3"
 
 var (
 	file_online_market_v1_order_proto_rawDescOnce sync.Once

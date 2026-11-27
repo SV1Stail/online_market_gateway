@@ -1036,7 +1036,7 @@ const file_online_market_v1_cart_proto_rawDesc = "" +
 	"\vAddCartItem\x12(.online_market.api.v1.AddCartItemRequest\x1a).online_market.api.v1.AddCartItemResponse\x12k\n" +
 	"\x0eUpdateCartItem\x12+.online_market.api.v1.UpdateCartItemRequest\x1a,.online_market.api.v1.UpdateCartItemResponse\x12k\n" +
 	"\x0eRemoveCartItem\x12+.online_market.api.v1.RemoveCartItemRequest\x1a,.online_market.api.v1.RemoveCartItemResponse\x12\\\n" +
-	"\tClearCart\x12&.online_market.api.v1.ClearCartRequest\x1a'.online_market.api.v1.ClearCartResponseBAZ?github.com/SV1Stail/online_market/gen/online_market/v1;marketv1b\x06proto3"
+	"\tClearCart\x12&.online_market.api.v1.ClearCartRequest\x1a'.online_market.api.v1.ClearCartResponseBIZGgithub.com/SV1Stail/online_market_gateway/gen/online_market/v1;marketv1b\x06proto3"
 
 var (
 	file_online_market_v1_cart_proto_rawDescOnce sync.Once

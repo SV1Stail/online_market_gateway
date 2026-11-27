@@ -6,11 +6,10 @@ import (
 	"github.com/grpc-ecosystem/grpc-gateway/v2/runtime"
 	"google.golang.org/grpc"
 
-	marketv1 "github.com/SV1Stail/online_market/contracts/gen/online_market/v1"
+	marketv1 "github.com/SV1Stail/online_market_gateway/gen/online_market/v1"
 )
 
-// RegisterHandlers attaches online_market HTTP routes generated from that
-// service's protobuf contracts. Proto sources stay in online_market.
+// RegisterHandlers attaches HTTP routes generated from api/proto.
 func RegisterHandlers(ctx context.Context, mux *runtime.ServeMux, connection *grpc.ClientConn) error {
 	registrations := []func(context.Context, *runtime.ServeMux, *grpc.ClientConn) error{
 		marketv1.RegisterCatalogServiceHandler,

@@ -1939,7 +1939,7 @@ const file_online_market_v1_admin_order_proto_rawDesc = "" +
 	"\x13SetDeliveryDayLimit\x120.online_market.api.v1.SetDeliveryDayLimitRequest\x1a1.online_market.api.v1.SetDeliveryDayLimitResponse\x12z\n" +
 	"\x13CreateDeliveryPlace\x120.online_market.api.v1.CreateDeliveryPlaceRequest\x1a1.online_market.api.v1.CreateDeliveryPlaceResponse\x12z\n" +
 	"\x13UpdateDeliveryPlace\x120.online_market.api.v1.UpdateDeliveryPlaceRequest\x1a1.online_market.api.v1.UpdateDeliveryPlaceResponse\x12z\n" +
-	"\x13DeleteDeliveryPlace\x120.online_market.api.v1.DeleteDeliveryPlaceRequest\x1a1.online_market.api.v1.DeleteDeliveryPlaceResponseBAZ?github.com/SV1Stail/online_market/gen/online_market/v1;marketv1b\x06proto3"
+	"\x13DeleteDeliveryPlace\x120.online_market.api.v1.DeleteDeliveryPlaceRequest\x1a1.online_market.api.v1.DeleteDeliveryPlaceResponseBIZGgithub.com/SV1Stail/online_market_gateway/gen/online_market/v1;marketv1b\x06proto3"
 
 var (
 	file_online_market_v1_admin_order_proto_rawDescOnce sync.Once

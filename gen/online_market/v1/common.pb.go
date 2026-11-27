@@ -188,7 +188,7 @@ const file_online_market_v1_common_proto_rawDesc = "" +
 	"\n" +
 	"page_token\x18\x02 \x01(\tR\tpageToken\"6\n" +
 	"\fPageResponse\x12&\n" +
-	"\x0fnext_page_token\x18\x01 \x01(\tR\rnextPageTokenBAZ?github.com/SV1Stail/online_market/gen/online_market/v1;marketv1b\x06proto3"
+	"\x0fnext_page_token\x18\x01 \x01(\tR\rnextPageTokenBIZGgithub.com/SV1Stail/online_market_gateway/gen/online_market/v1;marketv1b\x06proto3"
 
 var (
 	file_online_market_v1_common_proto_rawDescOnce sync.Once

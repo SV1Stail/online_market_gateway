@@ -3,7 +3,6 @@ module github.com/SV1Stail/online_market_gateway
 go 1.27.2
 
 require (
-	github.com/SV1Stail/online_market/contracts v0.1.0
 	github.com/grpc-ecosystem/grpc-gateway/v2 v2.32.0
 	github.com/stretchr/testify v1.12.1
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261019180522-ce908d29299b

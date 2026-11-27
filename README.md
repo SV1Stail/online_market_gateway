@@ -21,14 +21,16 @@ Gateway только преобразует HTTP/JSON ↔ gRPC. Бизнес-л�
 
 ## Контракты
 
-Источник `.proto` и HTTP mappings — `online_market/backend/api/proto`.
-Сгенерированный Go-код публикуется отдельным модулем
-`github.com/SV1Stail/online_market/contracts`. Gateway импортирует версию
-`v0.1.0` из `go.mod`. Сгенерированный пакет находится в `vendor/` как
-зафиксированная зависимость; собственных `.proto` и `gen/` здесь нет.
-Выпуск новой версии описан в `online_market/contracts/README.md`; после него
-обновите версию зависимости gateway, `go.sum` и vendor-снимок командой
-`go mod vendor`. Текущая сборка использует vendor и не требует сети.
+Своя копия контрактов лежит в `api/proto`. Сгенерированный Go лежит в `gen/`
+и импортируется как `github.com/SV1Stail/online_market_gateway/gen/online_market/v1`.
+
+Обновление после правки `.proto`:
+
+```shell
+make proto-generate
+```
+
+Цель собирает контейнер с `protoc` и плагинами и записывает файлы в `gen/`.
 
 ## Локальный запуск
 
@@ -46,8 +48,8 @@ make run
 make docker-build
 ```
 
-Сборка использует vendored `contracts/v0.1.0` и не требует соседнего checkout
-`online_market` или сетевого доступа к нему.
+Сборка использует `gen/` и `vendor/` из этого репозитория и не требует соседнего
+checkout `online_market`.
 
 Для отдельного локального Compose после запуска backend:
 
@@ -55,7 +57,7 @@ make docker-build
 make local-up
 ```
 
-Образ использует версионированный модуль контрактов. Gateway
+Образ собирается из `gen/` этого репозитория. Gateway
 подключается к сети backend `online-market-local` и доступен на
 `http://127.0.0.1:8082`. Параметры находятся в игнорируемом `build/.env`;
 шаблон — `build/.env.example`. Для остановки используйте `make local-down`.

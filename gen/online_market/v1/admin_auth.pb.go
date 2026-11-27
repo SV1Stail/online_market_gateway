@@ -486,7 +486,7 @@ const file_online_market_v1_admin_auth_proto_rawDesc = "" +
 	"\x10AdminAuthService\x12P\n" +
 	"\x05Login\x12\".online_market.api.v1.LoginRequest\x1a#.online_market.api.v1.LoginResponse\x12k\n" +
 	"\x0eRefreshSession\x12+.online_market.api.v1.RefreshSessionRequest\x1a,.online_market.api.v1.RefreshSessionResponse\x12S\n" +
-	"\x06Logout\x12#.online_market.api.v1.LogoutRequest\x1a$.online_market.api.v1.LogoutResponseBAZ?github.com/SV1Stail/online_market/gen/online_market/v1;marketv1b\x06proto3"
+	"\x06Logout\x12#.online_market.api.v1.LogoutRequest\x1a$.online_market.api.v1.LogoutResponseBIZGgithub.com/SV1Stail/online_market_gateway/gen/online_market/v1;marketv1b\x06proto3"
 
 var (
 	file_online_market_v1_admin_auth_proto_rawDescOnce sync.Once

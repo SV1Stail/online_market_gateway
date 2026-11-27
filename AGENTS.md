@@ -4,9 +4,8 @@
 Не содержит бизнес-логику и не обращается к PostgreSQL/Redis.
 
 Реплики этого сервиса могут обслуживать несколько backend-сервисов.
-Исходные `.proto`, HTTP mappings и OpenAPI принадлежат backend-репозиторию.
-Сгенерированный Go-код публикуется отдельным модулем `online_market/contracts`;
-gateway импортирует его зафиксированную версию.
+Своя копия контрактов лежит в `api/proto`, сгенерированный Go — в `gen/`.
+`make proto-generate` обновляет `gen/` через контейнер.
 
 ## Технологический стек
 
@@ -24,15 +23,15 @@ gateway импортирует его зафиксированную верси�
 - `internal/config/` — конфигурация только для gateway
 - `internal/httpgateway/` — общий HTTP middleware, metadata, ошибки
 - `internal/backends/` — регистрация handlers конкретных backend-сервисов
+- `api/proto/` — своя копия `.proto`, HTTP mappings и OpenAPI-описания
+- `gen/` — сгенерированные сообщения, gRPC и HTTP handlers
 - `build/` — Docker и примеры окружения
 
 ## Контракты
 
-Gateway импортирует сгенерированный пакет
-`github.com/SV1Stail/online_market/contracts/gen/online_market/v1`.
-Не храни `.proto` или собственный `gen/` в этом репозитории. Vendored-копия
-опубликованного пакета допустима. Обновляй версию модуля и `vendor/` только
-после публикации контракта; инструкции в `README.md`.
+Импортируй `github.com/SV1Stail/online_market_gateway/gen/online_market/v1`.
+Не подключай модуль `online_market/contracts` и не подменяй его локальным каталогом.
+После правки `api/proto` запускай `make proto-generate` и коммить изменённые файлы в `gen/`.
 
 ## Рабочий процесс
 

@@ -12,6 +12,7 @@ WORKDIR /src/online_market_gateway
 
 COPY go.mod go.sum ./
 COPY vendor ./vendor
+COPY gen ./gen
 COPY cmd ./cmd
 COPY internal ./internal
 

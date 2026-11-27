@@ -649,7 +649,7 @@ const file_online_market_v1_catalog_proto_rawDesc = "" +
 	"\fListProducts\x12).online_market.api.v1.ListProductsRequest\x1a*.online_market.api.v1.ListProductsResponse\x12_\n" +
 	"\n" +
 	"GetProduct\x12'.online_market.api.v1.GetProductRequest\x1a(.online_market.api.v1.GetProductResponse\x12k\n" +
-	"\x0eListCategories\x12+.online_market.api.v1.ListCategoriesRequest\x1a,.online_market.api.v1.ListCategoriesResponseBAZ?github.com/SV1Stail/online_market/gen/online_market/v1;marketv1b\x06proto3"
+	"\x0eListCategories\x12+.online_market.api.v1.ListCategoriesRequest\x1a,.online_market.api.v1.ListCategoriesResponseBIZGgithub.com/SV1Stail/online_market_gateway/gen/online_market/v1;marketv1b\x06proto3"
 
 var (
 	file_online_market_v1_catalog_proto_rawDescOnce sync.Once

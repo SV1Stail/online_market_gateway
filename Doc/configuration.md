@@ -36,7 +36,7 @@ requires `DATABASE_URL`, `REDIS_URL` or token-signing secrets.
 
 ## Contracts
 
-The `.proto` source stays in `online_market`. Generated Go stubs are published
-as the versioned `github.com/SV1Stail/online_market/contracts` module. Gateway
-pins a version in `go.mod` and builds from its vendor snapshot, without a sibling
-checkout or network access.
+Contracts live in `api/proto`. Generated Go lives in `gen/` and is imported as
+`github.com/SV1Stail/online_market_gateway/gen/online_market/v1`. Regenerate it
+with `make proto-generate`. The image build copies `gen/` and does not need a
+sibling checkout.
