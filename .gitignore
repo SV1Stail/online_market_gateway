@@ -1,0 +1,4 @@
+.env
+bin/
+build/production/.env
+build/production/.images.env

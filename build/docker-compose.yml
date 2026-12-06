@@ -1,0 +1,34 @@
+name: online-market-gateway
+
+services:
+  gateway:
+    image: online-market-gateway:local
+    build:
+      context: ..
+      dockerfile: build/Dockerfile
+    environment:
+      GATEWAY_HTTP_ADDRESS: :8080
+      GATEWAY_GRPC_TARGET: ${GATEWAY_GRPC_TARGET:-api:8080}
+      GATEWAY_GRPC_INSECURE: ${GATEWAY_GRPC_INSECURE:-true}
+      GATEWAY_GRPC_CA_CERT_FILE: ${GATEWAY_GRPC_CA_CERT_FILE:-}
+      GATEWAY_GRPC_SERVER_NAME: ${GATEWAY_GRPC_SERVER_NAME:-}
+      GATEWAY_ALLOWED_ORIGINS: ${GATEWAY_ALLOWED_ORIGINS:-http://localhost:3000}
+      GATEWAY_TRUSTED_PROXY_CIDRS: ${GATEWAY_TRUSTED_PROXY_CIDRS:-172.30.0.0/24}
+      GATEWAY_REQUEST_TIMEOUT: ${GATEWAY_REQUEST_TIMEOUT:-6s}
+      GATEWAY_SHUTDOWN_TIMEOUT: ${GATEWAY_SHUTDOWN_TIMEOUT:-10s}
+      GATEWAY_HEALTH_TIMEOUT: ${GATEWAY_HEALTH_TIMEOUT:-2s}
+      GATEWAY_MAX_REQUEST_BODY_BYTES: ${GATEWAY_MAX_REQUEST_BODY_BYTES:-1048576}
+    ports:
+      - "127.0.0.1:${GATEWAY_PORT:-8082}:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/readyz"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks:
+      - local
+
+networks:
+  local:
+    external: true
+    name: online-market-local
