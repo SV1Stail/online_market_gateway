@@ -1,0 +1,39 @@
+name: ${COMPOSE_PROJECT_NAME:-online-market-gateway}
+
+services:
+  gateway:
+    image: ${GATEWAY_IMAGE:?GATEWAY_IMAGE is required}
+    environment:
+      GATEWAY_HTTP_ADDRESS: :8080
+      GATEWAY_GRPC_TARGET: ${GATEWAY_GRPC_TARGET:?GATEWAY_GRPC_TARGET is required}
+      GATEWAY_GRPC_INSECURE: ${GATEWAY_GRPC_INSECURE:-true}
+      GATEWAY_ALLOWED_ORIGINS: ${GATEWAY_ALLOWED_ORIGINS:-}
+      GATEWAY_TRUSTED_PROXY_CIDRS: ${GATEWAY_TRUSTED_PROXY_CIDRS:?GATEWAY_TRUSTED_PROXY_CIDRS is required}
+      GATEWAY_REQUEST_TIMEOUT: ${GATEWAY_REQUEST_TIMEOUT:-6s}
+      GATEWAY_SHUTDOWN_TIMEOUT: ${GATEWAY_SHUTDOWN_TIMEOUT:-10s}
+      GATEWAY_HEALTH_TIMEOUT: ${GATEWAY_HEALTH_TIMEOUT:-2s}
+      GATEWAY_MAX_REQUEST_BODY_BYTES: ${GATEWAY_MAX_REQUEST_BODY_BYTES:-1048}
+    ports:
+      - "${GATEWAY_BIND_ADDRESS:?GATEWAY_BIND_ADDRESS is required}:${GATEWAY_PORT:?GATEWAY_PORT is required}:8080"
+    read_only: true
+    init: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    restart: unless-stopped
+    stop_grace_period: 15s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "5"
+    networks:
+      - gateway-api
+
+networks:
+  gateway-api:
+    external: true
+    name: online-market-gateway

@@ -1,6 +1,6 @@
 GO ?= go
 GATEWAY_IMAGE ?= online-market-gateway:local
-PRODUCTION_VERSION ?=
+PRODUCTION_VERSION ?= 1.0.0
 LOCAL_ENV ?= build/.env
 LOCAL_COMPOSE := docker compose --env-file $(LOCAL_ENV) -f build/docker-compose.yml
 PROTO_ROOT := api/proto
